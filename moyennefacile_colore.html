@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MoyenneFacile — calcule tes moyennes scolaires avec coefficients, en français et en anglais.">
+  <meta name="theme-color" content="#101827">
+  <title>MoyenneFacile — Le calcul de moyenne facile</title>
+  <style>
+:root{--ink:#20243a;--muted:#6d7288;--purple:#635bff;--blue:#3c8cff;--pink:#ff6bb5;--cyan:#39c9d6;--bg:#f6f7ff;--line:#e9eaf5;--white:#fff;--shadow:0 14px 40px rgba(58,65,140,.10)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{background:#fff;border-bottom:1px solid var(--line)}.top:after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--cyan),var(--pink))}
+.topinner{max-width:1100px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;letter-spacing:-.7px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 6px 14px #635bff44}
+.lang{border:1px solid #e4e5f4;background:#f7f7ff;color:#4944b8;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:46px 22px 65px}
+.eyebrow{display:inline-block;padding:7px 12px;border-radius:999px;background:#eeedff;color:#5148d9;font-size:12px;font-weight:850;letter-spacing:.3px}
+h1{font-size:clamp(35px,6vw,58px);line-height:1.05;letter-spacing:-2px;margin:16px 0 12px;font-weight:900}.intro{max-width:620px;color:var(--muted);line-height:1.7;font-size:16px}
+.layout{display:grid;grid-template-columns:1.35fr .8fr;gap:20px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.panelhead{padding:21px 23px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{font-size:17px;margin:0;font-weight:850}.sub{font-size:13px;color:var(--muted);margin-top:5px}.content{padding:21px 23px}
+.rowhead,.subject{display:grid;grid-template-columns:minmax(0,1fr) 88px 78px 34px;gap:9px;align-items:center}
+.rowhead{font-size:10px;color:#8a8da3;font-weight:850;text-transform:uppercase;letter-spacing:.8px;padding:0 2px 10px}.subject{margin-bottom:10px}
+input{width:100%;min-width:0;border:1px solid #e2e4f0;border-radius:11px;padding:12px 10px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #635bff19}input[type=number]{text-align:center}
+.remove{border:0;background:#fff0f5;color:#d94f91;width:34px;height:38px;border-radius:10px;font-size:19px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer}
+.primary{background:linear-gradient(100deg,var(--purple),#8b55ed);color:white;box-shadow:0 6px 14px #635bff33}.secondary{background:#f1f0ff;color:#5148d9;border:1px solid #e5e2ff}
+.result{background:linear-gradient(135deg,#625bff,#7955e9 55%,#a34fe8);color:white;padding:25px 24px}.result .label{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#e5e2ff;font-weight:850}
+.score{font-size:62px;line-height:1.1;margin:12px 0 5px;font-weight:900;letter-spacing:-2px}.score small{font-size:22px;font-weight:700;opacity:.8;letter-spacing:0}
+.resultnote{font-size:13px;color:#f0edff;line-height:1.6}.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:18px 20px}
+.stat{background:#f8f8ff;border:1px solid #eeeff9;border-radius:14px;padding:13px}.stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:7px;font-weight:650}.stat strong{font-size:20px;color:#4540b5}
+.target{padding:0 20px 21px}.target label{font-size:13px;font-weight:800;display:block;margin:0 0 8px}.targetline{display:flex;gap:8px}.targetline input{flex:1;min-width:0}.targetout{font-size:13px;line-height:1.55;color:var(--muted);margin-top:10px;min-height:40px}
+.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:18px 2px 0}footer{text-align:center;color:#9699aa;font-size:12px;margin-top:28px}
+@media(max-width:780px){main{padding-top:35px}.layout{grid-template-columns:1fr}.content{padding:18px 14px}.panelhead{padding:19px 17px}.rowhead,.subject{grid-template-columns:minmax(0,1fr) 70px 65px 30px;gap:6px}.rowhead{font-size:9px}.subject input{padding:11px 6px;font-size:13px}.remove{width:29px}}
+@media(max-width:390px){.rowhead,.subject{grid-template-columns:minmax(0,1fr) 62px 56px 27px;gap:5px}.subject input{font-size:12px;padding:10px 5px}.remove{width:26px}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="topinner">
+  <div class="brand"><div class="mark">M</div><span>MoyenneFacile</span></div>
+  <button class="lang" id="langBtn" type="button">EN / FR</button>
+</div></header>
+<main>
+  <div class="eyebrow" data-fr="✦ TON ALLIÉ POUR LES NOTES" data-en="✦ YOUR GRADE SIDEKICK">✦ TON ALLIÉ POUR LES NOTES</div>
+  <h1 data-fr="Les moyennes, c'est facile." data-en="Averages made easy.">Tes notes. Ta moyenne.<br>En toute simplicité.</h1>
+  <p class="intro" data-fr="Ajoute tes matières, tes notes et leurs coefficients. Obtiens ta moyenne en quelques secondes. Gratuit, simple et sans prise de tête !" data-en="Add your subjects, grades and weights. Get your average in seconds. Free, simple and stress-free!">Ajoute tes matières, tes notes et leurs coefficients. Obtiens ta moyenne en quelques secondes. Gratuit, simple et sans prise de tête !</p>
+  <div class="layout">
+    <section class="panel">
+      <div class="panelhead"><div><h2 data-fr="📚 Mes matières" data-en="📚 My subjects">📚 Mes matières</h2><div class="sub" data-fr="Entre une note sur 20 et son coefficient." data-en="Enter a grade out of 20 and its coefficient.">Entre une note sur 20 et son coefficient.</div></div></div>
+      <div class="content">
+        <div class="rowhead"><span data-fr="Matière" data-en="Subject">Matière</span><span data-fr="Note /20" data-en="Grade /20">Note /20</span><span data-fr="Coef." data-en="Weight">Coef.</span><span></span></div>
+        <div id="subjects"></div>
+        <div class="actions">
+          <button class="btn secondary" id="addBtn" type="button" data-fr="+ Ajouter une matière" data-en="+ Add a subject">+ Ajouter une matière</button>
+          <button class="btn primary" id="resetBtn" type="button" data-fr="Réinitialiser" data-en="Reset">Réinitialiser</button>
+        </div>
+        <p class="hint" data-fr="Astuce : laisse une note vide si tu n'as pas encore été évalué dans cette matière. Elle ne sera pas prise en compte." data-en="Tip: leave the grade blank if you haven't been assessed in that subject yet. It won't be included.">Astuce : laisse une note vide si tu n'as pas encore été évalué dans cette matière. Elle ne sera pas prise en compte.</p>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="result">
+        <div class="label" data-fr="⭐ TA MOYENNE GÉNÉRALE" data-en="⭐ YOUR OVERALL AVERAGE">⭐ TA MOYENNE GÉNÉRALE</div>
+        <div class="score"><span id="average">—</span><small> / 20</small></div>
+        <div class="resultnote" id="resultNote" data-fr="Ajoute tes notes pour voir ton résultat." data-en="Add your grades to see your result.">Ajoute tes notes pour voir ton résultat.</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span data-fr="Matières comptées" data-en="Subjects counted">Matières comptées</span><strong id="count">0</strong></div>
+        <div class="stat"><span data-fr="Total des coefficients" data-en="Total weight">Total des coefficients</span><strong id="weights">0</strong></div>
+      </div>
+      <div class="target">
+        <label for="targetGrade" data-fr="🎯 Ton objectif de moyenne (/20)" data-en="🎯 Your target average (/20)">🎯 Ton objectif de moyenne (/20)</label>
+        <div class="targetline"><input id="targetGrade" type="number" min="0" max="20" step=".1" value="14" aria-label="Objectif de moyenne"><button class="btn secondary" id="targetBtn" type="button" data-fr="Vérifier" data-en="Check">Vérifier</button></div>
+        <div class="targetout" id="targetOut" data-fr="Entre un objectif pour voir ta situation." data-en="Enter a target to check your progress.">Entre un objectif pour voir ta situation.</div>
+      </div>
+    </aside>
+  </div>
+  <footer>© <span id="year"></span> MoyenneFacile · <span data-fr="Fait pour t'aider à progresser." data-en="Made to help you improve.">Fait pour t'aider à progresser.</span></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let lang = "fr";
+const initial = [
+  {name:"Mathématiques",grade:"14",coef:"3"},
+  {name:"Français",grade:"12",coef:"2"},
+  {name:"Anglais",grade:"16",coef:"2"}
+];
+function addSubject(name="",grade="",coef="1"){
+  const row=document.createElement("div"); row.className="subject";
+  row.innerHTML=`<input class="sname" type="text" maxlength="40" placeholder="${lang==="fr"?"Ex. Histoire":"E.g. History"}" aria-label="${lang==="fr"?"Matière":"Subject"}">
+    <input class="grade" type="number" min="0" max="20" step="0.1" placeholder="—" aria-label="${lang==="fr"?"Note sur 20":"Grade out of 20"}">
+    <input class="coef" type="number" min="0.1" max="20" step="0.1" value="1" aria-label="${lang==="fr"?"Coefficient":"Weight"}">
+    <button class="remove" type="button" aria-label="${lang==="fr"?"Supprimer":"Remove"}">×</button>`;
+  row.querySelector(".sname").value=name; row.querySelector(".grade").value=grade; row.querySelector(".coef").value=coef;
+  row.querySelectorAll("input").forEach(el=>el.addEventListener("input",calculate));
+  row.querySelector(".remove").addEventListener("click",()=>{row.remove();calculate()});
+  $("#subjects").appendChild(row); calculate();
+}
+function getData(){
+  return [...document.querySelectorAll(".subject")].map(r=>({
+    name:r.querySelector(".sname").value.trim(),
+    grade:r.querySelector(".grade").value,
+    coef:r.querySelector(".coef").value
+  }));
+}
+function calculate(){
+  const rows=getData(); let sum=0,total=0,count=0,invalid=false;
+  rows.forEach(r=>{
+    if(r.grade==="") return;
+    const g=Number(r.grade),c=Number(r.coef);
+    if(!Number.isFinite(g)||!Number.isFinite(c)||g<0||g>20||c<=0){invalid=true;return}
+    sum+=g*c; total+=c; count++;
+  });
+  $("#count").textContent=count; $("#weights").textContent=total?Number(total.toFixed(2)):0;
+  if(invalid){$("#average").textContent="!";$("#resultNote").textContent=lang==="fr"?"Vérifie les notes (0 à 20) et les coefficients (> 0).":"Check grades (0 to 20) and weights (> 0).";return}
+  if(!total){$("#average").textContent="—";$("#resultNote").textContent=lang==="fr"?"Ajoute tes notes pour voir ton résultat.":"Add your grades to see your result.";return}
+  const avg=sum/total; $("#average").textContent=avg.toFixed(2).replace(".",lang==="fr"?",":".");
+  $("#resultNote").textContent=lang==="fr"?"Ta moyenne est calculée avec les coefficients renseignés.":"Your average uses the weights you entered.";
+}
+function checkTarget(){
+  const t=Number($("#targetGrade").value), rows=getData(); let sum=0,total=0;
+  rows.forEach(r=>{if(r.grade!==""){const g=Number(r.grade),c=Number(r.coef);if(g>=0&&g<=20&&c>0){sum+=g*c;total+=c}}});
+  if(!Number.isFinite(t)||t<0||t>20){$("#targetOut").textContent=lang==="fr"?"Entre un objectif entre 0 et 20.":"Enter a target between 0 and 20.";return}
+  if(!total){$("#targetOut").textContent=lang==="fr"?"Ajoute au moins une note pour calculer ton objectif.":"Add at least one grade to calculate your target.";return}
+  const current=sum/total;
+  $("#targetOut").textContent=lang==="fr"?`Ta moyenne actuelle est ${current.toFixed(2).replace(".",",")}/20. Pour connaître la note nécessaire à une prochaine évaluation, ajoute une matière « Prochaine note » avec son coefficient.`:`Your current average is ${current.toFixed(2)}/20. To calculate the grade needed on an upcoming assessment, add an “Upcoming grade” subject with its weight.`;
+}
+function setLanguage(next){
+  lang=next; document.documentElement.lang=lang;
+  document.querySelectorAll("[data-fr]").forEach(el=>el.textContent=el.dataset[lang]);
+  $("#langBtn").textContent=lang==="fr"?"EN / FR":"FR / EN";
+  document.querySelectorAll(".subject").forEach(r=>{
+    r.querySelector(".sname").placeholder=lang==="fr"?"Ex. Histoire":"E.g. History";
+    r.querySelector(".sname").setAttribute("aria-label",lang==="fr"?"Matière":"Subject");
+    r.querySelector(".grade").setAttribute("aria-label",lang==="fr"?"Note sur 20":"Grade out of 20");
+    r.querySelector(".coef").setAttribute("aria-label",lang==="fr"?"Coefficient":"Weight");
+    r.querySelector(".remove").setAttribute("aria-label",lang==="fr"?"Supprimer":"Remove");
+  });
+  calculate(); checkTarget();
+}
+$("#addBtn").addEventListener("click",()=>addSubject());
+$("#resetBtn").addEventListener("click",()=>{$("#subjects").innerHTML="";initial.forEach(s=>addSubject(s.name,s.grade,s.coef));});
+$("#targetBtn").addEventListener("click",checkTarget);
+$("#langBtn").addEventListener("click",()=>setLanguage(lang==="fr"?"en":"fr"));
+$("#year").textContent=new Date().getFullYear();
+initial.forEach(s=>addSubject(s.name,s.grade,s.coef));
+</script>
+</body>
+</html>
